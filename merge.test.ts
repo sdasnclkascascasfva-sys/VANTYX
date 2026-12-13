@@ -1,0 +1,20 @@
+import assert from "node:assert/strict";
+import { buildList, tally } from "../src/lib/merge";
+const mk = (id: number, pos: number) => ({ pcId: id, key: `pc:${id}`, position: pos, name: `D${pos}`, requirement: 50, video: null, thumbnail: null, levelId: id, publisher: { pcId: 1, name: "P" }, verifier: { pcId: 2, name: "V" }, creators: [], section: "main" as const, records: [{ pcId: 1, progress: 100, video: null, playerPcId: 9, playerName: "Ann" }] });
+const snap: any = { meta: { listSize: 2, extendedListSize: 3 }, demons: [mk(1, 1), mk(2, 2), mk(3, 3), mk(4, 4)], players: [], nations: [] };
+const vx: any = { moves: [], overrides: {}, customDemons: [{ key: "vx:a", name: "Mine", creator: "me", verifier: "me", video: "", levelId: "", createdAt: "" }], submissions: [{ id: "s1", status: "approved", demonKey: "pc:2", levelName: "D2", progress: 100, evidenceUrl: "https://x", playerName: "Bob" }, { id: "s2", status: "pending", demonKey: null, levelName: "d3", progress: 50, evidenceUrl: "https://x", playerName: "Z" }], votes: [], settings: { quorum: 3, threshold: 0.66 } };
+let r = buildList(snap, vx);
+assert.deepEqual(r.demons.map((d) => d.name), ["D1", "D2", "D3", "D4", "Mine"], "base order preserved, custom appended");
+assert.equal(r.demons[1].records.length, 2, "approved VANTYX record merged and labelled");
+assert.equal(r.demons[1].records[1].source, "vantyx");
+vx.moves = [{ id: "m1", key: "vx:a", position: 1 }, { id: "m2", key: "pc:4", position: 2 }, { id: "m3", key: "pc:999", position: 1 }];
+r = buildList(snap, vx);
+assert.deepEqual(r.demons.map((d) => d.name), ["Mine", "D4", "D1", "D2", "D3"], "unrated custom at Top 1 + any move");
+assert.equal(r.orphanedMoves, 1, "move for a demon that left the list is reported, not lost");
+assert.deepEqual(r.demons.map((d) => d.section), ["Main", "Main", "Extended", "Legacy", "Legacy"].slice(0, 5).map((s, i) => (i < 2 ? "Main" : i < 3 ? "Extended" : "Legacy")));
+// upstream re-sync removes D1 and reorders: admin moves still apply on the NEW base
+snap.demons = [mk(2, 1), mk(3, 2), mk(4, 3)];
+r = buildList(snap, vx);
+assert.deepEqual(r.demons.map((d) => d.name), ["Mine", "D3", "D1", "D2"], "moves replayed over fresh Pointercrate order");
+vx.votes = [1, 2, 3].map((i) => ({ submissionId: "s2", vote: i < 3 }));
+assert.equal(tally(vx.submissions[1], vx).verdict, "community-approved", "2/3 = 66.7% >= 66% approves");

@@ -1,0 +1,9 @@
+VANTYX v0.3.1
+
+- La aplicación carga el snapshot local al iniciar.
+- Si es el primer inicio y no hay snapshot, intenta importar Pointercrate automáticamente.
+- Se añadió un botón permanente «Actualizar» en la barra superior.
+- El botón actualiza la fuente pública de Pointercrate sin borrar los cambios guardados en la capa local de VANTYX.
+- Mientras actualiza, el botón se deshabilita y muestra el estado.
+
+IMPORTANTE: este botón actualiza los datos de Pointercrate, no descarga por sí solo nuevas versiones del programa ni importa automáticamente archivos arbitrarios.

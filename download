@@ -1,0 +1,7 @@
+node_modules
+dist
+release
+.env
+data/*
+!data/.gitkeep
+.tmp-merge.test.cjs

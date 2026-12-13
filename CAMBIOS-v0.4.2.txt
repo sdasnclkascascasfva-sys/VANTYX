@@ -1,0 +1,12 @@
+VANTYX v0.4.2 — Stats Viewer International
+
+- Rediseñada la vista Stats viewer con pestañas Individual y Nations inspiradas en la referencia de Pointercrate.
+- Añadido un mapa mundial estilizado de cabecera y resumen de naciones/jugadores.
+- Añadida lista lateral de jugadores con búsqueda, banderas, posición y puntuación.
+- Añadida selección de jugador con estadísticas, completions, verifications y progress.
+- Añadida vista Nations con agregados calculados desde los jugadores del snapshot importado.
+- Añadidos filtros por continente, orden de demons completados y visualización de subdivisiones disponibles.
+- No se agregan jugadores, países, posiciones ni récords ficticios. El mapa es ilustrativo y no representa fronteras ni puntuaciones geográficas exactas.
+- Se conserva el sistema existente de datos Pointercrate y la capa de cambios propios de VANTYX.
+
+Verificación: se comprobó la sintaxis TSX/TS con el transpiler TypeScript disponible y la integridad del ZIP. La compilación integral de Vite/TypeScript no se pudo ejecutar porque npm install no terminó en este entorno.

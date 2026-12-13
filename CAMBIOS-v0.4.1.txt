@@ -1,0 +1,9 @@
+VANTYX v0.4.1 — ACTUALIZADOR AUTOMÁTICO
+
+- Integración de electron-updater para builds instalados.
+- Búsqueda automática al iniciar y cada seis horas.
+- Botón para buscar actualizaciones manualmente.
+- Descarga en segundo plano y aviso cuando está lista.
+- Instalación al reiniciar desde el botón dedicado.
+- La sincronización de Pointercrate sigue separada de la actualización de la aplicación.
+- Requiere configurar build.publish.owner/repo en package.json y publicar los artefactos en GitHub Releases.

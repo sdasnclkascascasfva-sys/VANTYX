@@ -1,0 +1,15 @@
+VANTYX Desktop v0.4.0 — Demonlist visual redesign
+
+- Replaced the shared DemonTable presentation with responsive horizontal demon cards.
+- Added rank, level name, creators, verifier, list section, required progress, completion count and source labels.
+- Added a right-side information panel to the full Demonlist view.
+- Added uniform thumbnail rendering with a discreet fallback when a level image is missing or fails to load.
+- Passed the existing Pointercrate thumbnail field through the merge layer to the UI.
+- Kept the existing search, section filters, pagination, demon detail modal, records, admin moves, and VANTYX/Pointercrate data separation.
+- Renamed the existing successful Pointercrate sync control to ACTUALIZAR / ACTUALIZANDO. The existing atomic snapshot replacement and failure handling remain in place.
+- No level point totals were invented: point totals are not present in the current imported Demon model.
+
+Validation notes:
+- Electron main/preload configuration was not replaced or modified.
+- Full TypeScript/Vite build could not be completed in this environment because npm dependency installation did not finish; the build therefore remains unverified here.
+- The supplied ZIP did not include data/pointercrate-snapshot.json or the two visual reference images, so the live data counts and exact screenshot match could not be independently checked.
